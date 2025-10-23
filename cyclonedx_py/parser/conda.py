@@ -81,10 +81,10 @@ class CondaListJsonParser(_BaseCondaParser):
     """
 
     def _parse_to_conda_packages(self, data_str: str) -> None:
-        conda_list_content = json.loads(data_str)
-
-        for package in conda_list_content:
-            conda_package = parse_conda_json_to_conda_package(conda_json_str=json.dumps(package))
+        """TODO: Implement this function"""
+        packages_data = json.loads(data_str)
+        for package_data in packages_data:
+            conda_package = parse_conda_json_to_conda_package(conda_json=package_data)
             if conda_package:
                 self._conda_packages.append(conda_package)
 
